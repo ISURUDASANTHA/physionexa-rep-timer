@@ -1,3 +1,4 @@
+
 workflows:
   physionexa-rep-timer:
     name: PhysioNexa Rep Timer Android
@@ -8,7 +9,7 @@ workflows:
     scripts:
       - name: Extract Flutter project
         script: |
-        unzip -o physionexa_rep_timer_project-1.zip -d .
+          unzip -o physionexa_rep_timer_project-1.zip -d .
       - name: Create Android platform files
         script: |
           flutter create --platforms=android --org com.physionexa .
