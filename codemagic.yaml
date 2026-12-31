@@ -4,23 +4,34 @@ workflows:
     name: PhysioNexa Rep Timer Android
     max_build_duration: 60
     instance_type: mac_mini_m2
+
     environment:
       flutter: stable
+
     scripts:
       - name: Extract Flutter project
         script: |
           unzip -o physionexa_rep_timer_project-1.zip -d .
+
       - name: Create Android platform files
         script: |
+          cd physionexa_rep_timer_project
           flutter create --platforms=android --org com.physionexa .
+
       - name: Get Flutter packages
         script: |
+          cd physionexa_rep_timer_project
           flutter pub get
+
       - name: Generate app icon
         script: |
+          cd physionexa_rep_timer_project
           dart run flutter_launcher_icons
+
       - name: Build Android APK
         script: |
+          cd physionexa_rep_timer_project
           flutter build apk --release
+
     artifacts:
-      - build/app/outputs/flutter-apk/*.apk
+      - physionexa_rep_timer_project/build/app/outputs/flutter-apk/*.apk
